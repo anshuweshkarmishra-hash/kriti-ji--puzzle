@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kriti Emoji Puzzle</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fce4ec;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #d81b60;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 80px);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .card {
+      width: 80px;
+      height: 80px;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+    .hidden {
+      background: #d81b60;
+      color: transparent;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #4a148c;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ Kriti Emoji Puzzle ✨</h1>
+  <p>Match all emojis to unlock a surprise message 💝</p>
+  <div class="grid" id="game"></div>
+  <div id="message">💖 AP KA SMILE BAHUT PYARI HAI.<br>AP HUMESA AISI HI SMILE KARTE RAHIYEGA.<br>LOVE YOU KRITI JI ☺️💖</div>
+
+  <script>
+    const emojis = ["😊","😊","🌹","🌹","❤️","❤️","⭐","⭐","😘","😘","💐","💐","🎉","🎉","🥰","🥰"];
+    let shuffled = emojis.sort(() => 0.5 - Math.random());
+    const game = document.getElementById('game');
+    let firstCard = null;
+    let lock = false;
+    let matches = 0;
+
+    shuffled.forEach((emoji, i) => {
+      const card = document.createElement('div');
+      card.classList.add('card','hidden');
+      card.dataset.emoji = emoji;
+      card.innerText = emoji;
+      card.addEventListener('click', () => {
+        if(lock || !card.classList.contains('hidden')) return;
+        card.classList.remove('hidden');
+
+        if(!firstCard){
+          firstCard = card;
+        } else {
+          if(firstCard.dataset.emoji === card.dataset.emoji){
+            firstCard = null;
+            matches += 1;
+            if(matches === emojis.length/2){
+              document.getElementById('message').style.display = 'block';
+            }
+          } else {
+            lock = true;
+            setTimeout(() => {
+              card.classList.add('hidden');
+              firstCard.classList.add('hidden');
+              firstCard = null;
+              lock = false;
+            }, 1000);
+          }
+        }
+      });
+      game.appendChild(card);
+    });
+  </script>
+</body>
+</html>
